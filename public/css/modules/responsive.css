@@ -1,0 +1,305 @@
+   MOBILE RESPONSIVENESS IMPROVEMENTS
+===================================== */
+
+/* Prevent horizontal scrolling */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+button,
+input,
+select {
+    max-width: 100%;
+}
+
+/* Tablet and smaller screens */
+@media (max-width: 768px) {
+
+    .app-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .hero-section {
+        padding: 35px 15px;
+    }
+
+    .challenge-area {
+        padding: 20px 15px;
+    }
+
+    .leaderboard-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .leaderboard-table {
+        min-width: 600px;
+    }
+
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .setting-item {
+        min-width: 0;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 550px) {
+
+    .app-container {
+        padding: 10px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .player-info {
+        max-width: 100%;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+        line-height: 1.2;
+    }
+
+    .hero-section p {
+        font-size: 0.9rem;
+    }
+
+    .mode-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .game-panel {
+        padding: 18px 12px;
+    }
+
+    .challenge-area {
+        padding: 15px 10px;
+    }
+
+    .digit-input {
+        width: 48px;
+        height: 58px;
+        font-size: 1.4rem;
+    }
+
+    .game-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .settings-section,
+    .leaderboard-section,
+    .daily-challenge-section,
+    .achievements-section {
+        padding: 18px 12px;
+        margin: 20px 0;
+    }
+
+    .setting-item {
+        padding: 14px 10px;
+        gap: 8px;
+    }
+
+    .music-volume-control {
+        padding-top: 12px;
+    }
+
+    .settings-danger-zone {
+        padding: 15px;
+    }
+
+    .reset-progress-button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    button {
+        min-height: 42px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+
+    .digit-input {
+        width: 42px;
+        height: 52px;
+        font-size: 1.2rem;
+    }
+
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+
+    .setting-icon {
+        font-size: 1.3rem;
+    }
+
+    .setting-item h3 {
+        font-size: 0.82rem;
+    }
+
+    .setting-item p {
+        font-size: 0.7rem;
+    }
+}
+
+/* =====================================
+   SMALL MOBILE HEADER FIX
+===================================== */
+
+@media (max-width: 380px) {
+
+    .topbar {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .player-info {
+        flex-shrink: 0;
+        width: auto;
+        padding: 6px;
+        gap: 5px;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+
+    .player-name {
+        font-size: 0.72rem;
+    }
+
+    .player-rank {
+        font-size: 0.6rem;
+    }
+
+    .profile-edit-icon {
+        display: none;
+    }
+}
+
+/* =====================================
+   APP PAGE NAVIGATION
+===================================== */
+
+.app-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin: 20px 0 30px;
+    background: rgba(16, 26, 42, 0.95);
+    border: 1px solid rgba(19, 201, 177, 0.15);
+    border-radius: 16px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.nav-item span:first-child {
+    font-size: 18px;
+}
+
+.nav-item:hover {
+    color: var(--accent);
+    background: rgba(19, 201, 177, 0.08);
+}
+
+.nav-item.active {
+    color: var(--accent);
+    background: rgba(19, 201, 177, 0.12);
+    border-color: rgba(19, 201, 177, 0.3);
+}
+
+.page-view[hidden] {
+    display: none !important;
+}
+
+.page-view {
+    width: 100%;
+    animation: pageFadeIn 0.3s ease;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile navigation */
+
+@media (max-width: 600px) {
+
+   .app-navigation {
+        position: sticky;
+        top: 0;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        z-index: 1000;
+
+        display: flex;
+        margin: 10px 0 20px;
+        padding: 9px 4px;
+
+        border-radius: 12px;
+        border: 1px solid rgba(19, 201, 177, 0.2);
+
+        gap: 0;
+        justify-content: space-around;
+
+        background: #101a2a;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-item {
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 2px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .nav-item span:first-child {
+        font-size: 19px;
+    }
+

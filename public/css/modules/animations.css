@@ -1,0 +1,12 @@
+   DISABLE ANIMATIONS
+===================================== */
+
+body.animations-disabled *,
+body.animations-disabled *::before,
+body.animations-disabled *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+/* =====================================

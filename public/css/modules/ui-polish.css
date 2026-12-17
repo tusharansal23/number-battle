@@ -1,0 +1,343 @@
+
+/* =====================================
+   NUMBER BATTLE UI POLISH
+===================================== */
+
+/* HOME - START GAME BUTTON */
+.start-game-button {
+    display: block;
+    width: min(100%, 320px);
+    margin: 28px auto;
+    padding: 17px 28px;
+    border: 1px solid rgba(19, 201, 177, 0.6);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #13c9b1, #078f83);
+    color: #06151b;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(19, 201, 177, 0.22);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.start-game-button:hover {
+    background: linear-gradient(135deg, #35e5cd, #13bba7);
+    box-shadow: 0 10px 32px rgba(19, 201, 177, 0.4);
+    transform: translateY(-3px);
+}
+
+.start-game-button:active {
+    transform: scale(0.98);
+}
+
+/* MATCH HISTORY HEADER */
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.history-header h2 {
+    color: var(--text-primary);
+    margin: 8px 0;
+}
+
+.history-header p {
+    color: var(--text-muted);
+}
+
+/* HISTORY FILTERS */
+.history-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.history-filter {
+    padding: 11px 22px;
+    border: 1px solid rgba(19, 201, 177, 0.22);
+    border-radius: 10px;
+    background: #111d2d;
+    color: #b8c8d8;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.history-filter:hover {
+    border-color: #13c9b1;
+    color: #13c9b1;
+    background: #142b35;
+}
+
+.history-filter.active {
+    color: #06151b;
+    background: linear-gradient(135deg, #13c9b1, #078f83);
+    border-color: #13c9b1;
+    box-shadow: 0 5px 18px rgba(19, 201, 177, 0.2);
+}
+
+/* CLEAR HISTORY BUTTON */
+.clear-history-button {
+    padding: 11px 19px;
+    border: 1px solid rgba(255, 100, 110, 0.35);
+    border-radius: 10px;
+    background: rgba(255, 75, 90, 0.09);
+    color: #ff858e;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.clear-history-button:hover {
+    background: rgba(255, 75, 90, 0.2);
+    border-color: #ff858e;
+    box-shadow: 0 5px 18px rgba(255, 75, 90, 0.12);
+}
+
+/* HISTORY MATCH LIST */
+.match-history-list {
+    display: grid;
+    gap: 14px;
+}
+
+.history-match {
+    padding: 18px;
+    border: 1px solid rgba(19, 201, 177, 0.12);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #111d2d, #0c1624);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.history-match:hover {
+    border-color: rgba(19, 201, 177, 0.45);
+    transform: translateY(-2px);
+}
+
+.history-match-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+.history-win .history-match-result strong {
+    color: #13c9b1;
+}
+
+.history-loss .history-match-result strong {
+    color: #ff858e;
+}
+
+.history-match-result span {
+    color: #8293a8;
+    font-size: 12px;
+}
+
+.history-match-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    color: #b8c8d8;
+    font-size: 13px;
+}
+
+.history-daily-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: rgba(19, 201, 177, 0.12);
+    color: #13c9b1;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+/* MOBILE VOLUME SLIDER */
+.music-setting,
+.music-volume-control {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.music-volume-control {
+    max-width: 100%;
+    overflow: visible;
+}
+
+#musicVolume {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 12px 0;
+    touch-action: pan-y;
+}
+
+/* LIGHT THEME */
+body.light-theme .history-filter {
+    background: #edf3f8;
+    color: #42546a;
+    border-color: #d5e0eb;
+}
+
+body.light-theme .history-filter.active {
+    background: linear-gradient(135deg, #13c9b1, #078f83);
+    color: #06151b;
+    border-color: #13c9b1;
+}
+
+body.light-theme .history-match {
+    background: #ffffff;
+    border-color: #dce5ef;
+}
+
+body.light-theme .history-match-details {
+    color: #42546a;
+}
+
+body.light-theme .history-match-result span {
+    color: #718096;
+}
+
+body.light-theme .history-header h2 {
+    color: #17283b;
+}
+
+/* SMALL SCREENS */
+@media (max-width: 600px) {
+    .history-header {
+        align-items: flex-start;
+    }
+
+    .history-filters {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .history-filter {
+        padding: 11px 5px;
+        font-size: 11px;
+    }
+
+    .clear-history-button {
+        padding: 10px 13px;
+    }
+
+    .history-match {
+        padding: 14px;
+    }
+
+    .history-match-details {
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .start-game-button {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .music-volume-control {
+        width: 100%;
+    }
+}
+
+
+/* Collapsible vertical music volume control */
+
+.music-setting {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.music-setting > .music-volume-control {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.volume-toggle-button {
+    display: none;
+}
+
+.music-volume-details {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .music-setting {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .music-setting > .music-volume-control {
+        flex: 0 0 100%;
+        width: 100%;
+        margin-top: 14px;
+        padding-top: 12px;
+        overflow: hidden;
+    }
+
+    .volume-toggle-button {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px;
+        border: 1px solid rgba(19, 201, 177, 0.35);
+        border-radius: 10px;
+        background: rgba(19, 201, 177, 0.08);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .music-volume-details {
+        display: none;
+    }
+
+    .music-volume-details.volume-expanded {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+    }
+
+    .volume-label {
+        justify-content: center;
+        gap: 8px;
+        margin: 0;
+    }
+
+    #musicVolume {
+        appearance: slider-vertical;
+        -webkit-appearance: slider-vertical;
+        writing-mode: vertical-lr;
+        direction: rtl;
+        width: 28px;
+        height: 130px;
+        min-width: 28px;
+        max-width: 28px;
+        margin: 0;
+        transform: none;
+        touch-action: pan-x;
+    }
+}

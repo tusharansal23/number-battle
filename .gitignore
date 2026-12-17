@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+public-before-modules/
+package-before-modules.json
+package-lock-before-modules.json
+public/js/game.js.backup
+
+.DS_Store
+*.log

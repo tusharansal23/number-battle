@@ -1,0 +1,58 @@
+   SETTINGS: LIGHT THEME
+===================================== */
+
+body.light-theme {
+    background: #eef3f8;
+    color: #172334;
+}
+
+body.light-theme .leaderboard-section,
+body.light-theme .daily-challenge-section,
+body.light-theme .achievements-section,
+body.light-theme .settings-section {
+    background: #ffffff;
+    border-color: #d7e1ec;
+}
+
+body.light-theme .leaderboard-header h2,
+body.light-theme .daily-challenge-header h2,
+body.light-theme .achievements-header h2,
+body.light-theme .settings-header h2 {
+    color: #172334;
+}
+
+body.light-theme .leaderboard-table td,
+body.light-theme .achievement-card h3,
+body.light-theme .setting-item h3 {
+    color: #26374b;
+}
+
+body.light-theme .leaderboard-table th,
+body.light-theme .leaderboard-header p,
+body.light-theme .daily-challenge-header p,
+body.light-theme .achievements-header p,
+body.light-theme .settings-header p {
+    color: #607187;
+}
+
+body.light-theme .achievement-card,
+body.light-theme .setting-item,
+body.light-theme .daily-challenge-content {
+    background: #f4f7fb;
+    border-color: #dce5ef;
+}
+
+body.light-theme .achievement-card.unlocked {
+    background: #e8faf6;
+}
+
+body.light-theme .settings-danger-zone {
+    background: #fff4f4;
+}
+
+body.light-theme .theme-select {
+    background: #ffffff;
+    color: #172334;
+}
+
+/* =====================================

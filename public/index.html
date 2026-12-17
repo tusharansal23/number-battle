@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080e19">
+    <title>Number Battle | Challenge Your Mind</title>
+
+    <link rel="stylesheet" href="css/style-clean.css">
+
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="css/modules/leaderboard.css">
+    <link rel="stylesheet" href="css/modules/daily-challenge.css">
+    <link rel="stylesheet" href="css/modules/achievements.css">
+    <link rel="stylesheet" href="css/modules/settings.css">
+    <link rel="stylesheet" href="css/modules/light-theme.css">
+    <link rel="stylesheet" href="css/modules/animations.css">
+    <link rel="stylesheet" href="css/modules/music.css">
+    <link rel="stylesheet" href="css/modules/responsive.css">
+    <link rel="stylesheet" href="css/modules/ui-polish.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="topbar">
+            <div class="logo">
+                <span class="logo-icon">N</span>
+                <span>NUMBER<span class="highlight">BATTLE</span></span>
+            </div>
+
+            <button class="player-info" id="profileButton" type="button">
+                <div class="avatar" id="playerAvatar">👤</div>
+                <div class="player-details">
+                    <span class="player-name" id="playerName">Guest Player</span>
+                    <span class="player-rank" id="playerRank">Rookie</span>
+                </div>
+                <span class="profile-edit-icon">✎</span>
+            </button>
+        </header>
+
+        <!-- Player Profile Editor -->
+        <section class="profile-editor" id="profileEditor" hidden>
+
+            <div class="profile-editor-heading">
+                <div>
+                    <span class="section-label">YOUR IDENTITY</span>
+                    <h2>Customize Your Profile</h2>
+                </div>
+                <button type="button" id="closeProfile" class="close-profile">✕</button>
+            </div>
+
+            <label for="usernameInput">PLAYER NAME</label>
+
+            <input
+                type="text"
+                id="usernameInput"
+                maxlength="16"
+                placeholder="Enter your username"
+                autocomplete="off"
+            >
+
+            <p class="profile-label">CHOOSE YOUR AVATAR</p>
+
+            <div class="avatar-options" id="avatarOptions">
+
+                <button type="button" class="avatar-option selected" data-avatar="👤">👤</button>
+                <button type="button" class="avatar-option" data-avatar="🦊">🦊</button>
+                <button type="button" class="avatar-option" data-avatar="🐼">🐼</button>
+                <button type="button" class="avatar-option" data-avatar="🐯">🐯</button>
+                <button type="button" class="avatar-option" data-avatar="🦁">🦁</button>
+                <button type="button" class="avatar-option" data-avatar="🐸">🐸</button>
+                <button type="button" class="avatar-option" data-avatar="🤖">🤖</button>
+                <button type="button" class="avatar-option" data-avatar="👾">👾</button>
+
+            </div>
+
+            <p class="profile-message" id="profileMessage"></p>
+
+            <div class="profile-actions">
+                <button type="button" id="cancelProfile" class="profile-cancel">
+                    CANCEL
+                </button>
+
+                <button type="button" id="saveProfile" class="profile-save">
+                    SAVE PROFILE →
+                </button>
+            </div>
+
+        </section>
+
+        <main>
+
+            <section class="hero">
+                <div class="hero-badge">⚡ THINK FAST. GUESS SMART.</div>
+
+                <h1>Crack the Code.<br>
+                    <span>Win the Battle.</span>
+                </h1>
+
+                <p>Challenge your brain, beat the clock and prove you're the ultimate number master.</p>
+            </section>
+
+            <section class="game-modes">
+
+                <button class="mode-card active" id="soloMode">
+                    <div class="mode-icon">🎯</div>
+                    <h3>Solo Challenge</h3>
+                    <p>Test your skills against the secret code.</p>
+                    <span class="mode-status">PLAY NOW →</span>
+                </button>
+
+                <button class="mode-card" id="battleMode">
+                    <div class="mode-icon">⚔️</div>
+                    <h3>1v1 Battle</h3>
+                    <p>Challenge another player in real time.</p>
+                    <span class="mode-status">COMING SOON</span>
+                </button>
+
+            </section>
+
+            <section class="game-panel">
+
+                <div class="game-heading">
+                    <div>
+                        <span class="section-label">SOLO MODE</span>
+                        <h2>Crack the Secret Number</h2>
+                    </div>
+
+                    <div class="difficulty-selector">
+                        <label for="difficulty">DIFFICULTY</label>
+                        <select id="difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="game-rules">
+                    <div class="rule">
+                        <span class="rule-icon green">✓</span>
+                        <div>
+                            <strong>Bulls</strong>
+                            <small>Correct digit, correct position.</small>
+                        </div>
+                    </div>
+
+                    <div class="rule">
+                        <span class="rule-icon yellow">↔</span>
+                        <div>
+                            <strong>Cows</strong>
+                            <small>Correct digit, wrong position.</small>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- DAILY CHALLENGE -->
+            <section class="daily-challenge-section">
+
+                <div class="daily-challenge-header">
+                    <div>
+                        <span class="section-tag">YOUR DAILY MISSION</span>
+                        <h2>🎯 Daily Challenge</h2>
+                        <p>Complete today's challenge and earn bonus points.</p>
+                    </div>
+
+                    <div class="daily-streak">
+                        🔥 <span id="dailyStreak">0</span> Day Streak
+                    </div>
+                </div>
+
+                <div class="daily-challenge-content">
+
+                    <div class="daily-challenge-info">
+                        <div class="daily-icon">⚡</div>
+
+                        <div>
+                            <h3 id="dailyChallengeTitle">Today's Number Challenge</h3>
+                            <p id="dailyChallengeDescription">
+                                Complete a hard difficulty game.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="daily-reward">
+                        <span>COMPLETION REWARD</span>
+                        <strong>+500 Points</strong>
+                    </div>
+
+                    <div class="daily-progress">
+                        <div>
+                            <span>Daily Progress</span>
+                            <strong id="dailyChallengeStatus">Not completed</strong>
+                        </div>
+
+                        <div class="daily-progress-track">
+                            <div id="dailyProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <button id="dailyChallengeButton" class="daily-challenge-button">
+                        Start Daily Challenge →
+                    </button>
+
+                </div>
+            </section>
+            <!-- END DAILY CHALLENGE -->
+
+
+            <!-- ACHIEVEMENTS SECTION -->
+            <section class="achievements-section">
+
+                <div class="achievements-header">
+                    <div>
+                        <span class="section-tag">PROVE YOUR SKILLS</span>
+                        <h2>🏅 Achievements</h2>
+                        <p>Complete challenges and unlock exclusive rewards.</p>
+                    </div>
+
+                    <div class="achievement-counter">
+                        <strong id="achievementCount">0/6</strong>
+                        <span>UNLOCKED</span>
+                    </div>
+                </div>
+
+                <div class="achievement-grid" id="achievementGrid">
+
+                    <!-- Achievements generated by JavaScript -->
+
+                </div>
+
+            </section>
+            <!-- END ACHIEVEMENTS SECTION -->
+
+                <!-- LEADERBOARD -->
+            <section class="leaderboard-section">
+                <div class="leaderboard-header">
+                    <div>
+                        <span class="section-tag">COMPETE & CLIMB</span>
+                        <h2>🏆 Leaderboard</h2>
+                        <p>See who is leading the Number Battle.</p>
+                    </div>
+
+                    <span class="leaderboard-badge">TOP 10</span>
+                </div>
+
+                <div class="leaderboard-table-wrapper">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Games</th>
+                                <th>Wins</th>
+                                <th>Win Rate</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaderboardBody">
+                            <tr>
+                                <td colspan="6" class="leaderboard-empty">
+                                    No rankings yet. Play your first game!
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- END LEADERBOARD -->
+
+            <!-- GAME SETTINGS -->
+            <section class="settings-section">
+
+                <div class="settings-header">
+                    <div>
+                        <span class="section-tag">CUSTOMIZE YOUR GAME</span>
+                        <h2>⚙️ Game Settings</h2>
+                        <p>Personalize your Number Battle experience.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="setting-item">
+                        <div>
+                            <span class="setting-icon">🔊</span>
+                            <div>
+                                <h3>Sound Effects</h3>
+                                <p>Enable game sounds and feedback.</p>
+                            </div>
+                        </div>
+                        <label class="setting-switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="setting-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item music-setting">
+                        <div>
+                            <span class="setting-icon">🎵</span>
+                            <div>
+                                <h3>Background Music</h3>
+                                <p>Enable background game music.</p>
+                            </div>
+                        </div>
+
+                        <label class="setting-switch">
+                            <input type="checkbox" id="musicToggle">
+                            <span class="setting-slider"></span>
+                        </label>
+
+                        <div class="music-volume-control">
+                            <button type="button" id="volumeToggleButton" class="volume-toggle-button" aria-expanded="false">
+                                🔊 Adjust Volume
+                            </button>
+
+                            <div class="music-volume-details">
+                                <div class="volume-label">
+                                    <span>Music Volume</span>
+                                    <strong id="musicVolumeValue">40%</strong>
+                                </div>
+
+                                <input
+                                    type="range"
+                                    id="musicVolume"
+                                    min="0"
+                                    max="100"
+                                    value="40"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <span class="setting-icon">✨</span>
+                            <div>
+                                <h3>Animations</h3>
+                                <p>Enable game animations and effects.</p>
+                            </div>
+                        </div>
+                        <label class="setting-switch">
+                            <input type="checkbox" id="animationToggle" checked>
+                            <span class="setting-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div>
+                            <span class="setting-icon">🎨</span>
+                            <div>
+                                <h3>Game Theme</h3>
+                                <p>Choose your preferred appearance.</p>
+                            </div>
+                        </div>
+
+                        <select id="themeSelect" class="theme-select">
+                            <option value="dark">Dark Theme</option>
+                            <option value="light">Light Theme</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="settings-danger-zone">
+                    <div>
+                        <h3>Reset Game Progress</h3>
+                        <p>Delete your statistics, achievements and leaderboard record.</p>
+                    </div>
+
+                    <button id="resetProgressButton" class="reset-progress-button">
+                        Reset Progress
+                    </button>
+                </div>
+
+                <p id="settingsMessage" class="settings-message"></p>
+
+            </section>
+            <!-- END GAME SETTINGS -->
+
+                <div class="challenge-area">
+
+                    <div class="secret-label">ENTER YOUR 4-DIGIT GUESS</div>
+
+                    <div class="digit-inputs" id="digitInputs"></div>
+
+                    <button class="primary-btn" id="submitGuess">
+                        SUBMIT GUESS <span>→</span>
+                    </button>
+
+                    <p class="message" id="message">Enter four unique digits to begin.</p>
+
+                </div>
+
+                <div class="game-stats">
+                    <div>
+                        <span class="stat-number" id="attempts">0</span>
+                        <span class="stat-label">ATTEMPTS</span>
+                    </div>
+
+                    <div>
+                        <span class="stat-number" id="remaining">10</span>
+                        <span class="stat-label">REMAINING</span>
+                    </div>
+
+                    <div>
+                        <span class="stat-number" id="timer">00:00</span>
+                        <span class="stat-label">TIME</span>
+                    </div>
+
+                    <div>
+                        <span class="stat-number" id="score">0</span>
+                        <span class="stat-label">SCORE</span>
+                    </div>
+                </div>
+
+                <div class="best-score">
+                    BEST SCORE: <span id="bestScore">0</span>
+                </div>
+
+                <div class="history-section">
+                    <div class="history-heading">
+                        <h3>Guess History</h3>
+                        <span id="historyCount">0 GUESSES</span>
+                    </div>
+
+                    <div class="history-list" id="historyList">
+                        <div class="empty-history">
+                            Your guesses will appear here.
+                        </div>
+                    </div>
+                </div>
+
+                <button class="reset-btn" id="resetGame">↻ NEW GAME</button>
+
+            </section>
+
+
+            <!-- MATCH HISTORY PAGE -->
+            <section class="match-history-section" id="matchHistorySection">
+
+                <div class="history-header">
+                    <div>
+                        <span class="section-tag">YOUR GAME RECORD</span>
+                        <h2>📜 Match History</h2>
+                        <p>Review your previous battles and performance.</p>
+                    </div>
+
+                    <button id="clearHistoryButton" class="clear-history-button">
+                        Clear History
+                    </button>
+                </div>
+
+                <div class="history-filters">
+                    <button class="history-filter active" data-filter="all">All Matches</button>
+                    <button class="history-filter" data-filter="win">Wins</button>
+                    <button class="history-filter" data-filter="loss">Losses</button>
+                </div>
+
+                <div id="matchHistoryList" class="match-history-list">
+                    <div class="history-empty">
+                        <span>🎮</span>
+                        <h3>No matches yet</h3>
+                        <p>Your completed games will appear here.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>NUMBER BATTLE © 2026 | THINK. GUESS. CONQUER.</p>
+        </footer>
+
+    </div>
+
+   <!-- Audio Modules -->
+    <script src="js/modules/music.js"></script>
+    <script src="js/modules/sound.js"></script>
+
+    <!-- Profile Module -->
+    <script src="js/modules/profile.js"></script>
+
+    <!-- Main Game Logic -->
+    <script src="js/modules/stats.js"></script>
+    <script src="js/modules/number-logic.js"></script>
+    <script src="js/modules/timer-scoring.js"></script>
+    <script src="js/modules/best-score.js"></script>
+    <script src="js/modules/rewarded-ads.js"></script>
+    <script src="js/modules/game-results.js"></script>
+    <script src="js/modules/guess-history.js"></script>
+    <script src="js/modules/guess-handler.js"></script>
+    <script src="js/modules/game-start.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/modules/game-controls.js"></script>
+
+    <!-- Feature Modules -->
+    <script src="js/modules/history.js"></script>
+    <script src="js/modules/settings.js"></script>
+    <script src="js/modules/leaderboard.js"></script>
+    <script src="js/modules/achievements.js"></script>
+    <script src="js/modules/daily-challenge.js"></script>
+    <script src="js/modules/navigation.js"></script>
+
+</body>
+</html>
