@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="css/modules/music.css">
     <link rel="stylesheet" href="css/modules/responsive.css">
     <link rel="stylesheet" href="css/modules/ui-polish.css">
+    <link rel="stylesheet" href="css/modules/multiplayer.css">
+    <link rel="stylesheet" href="css/modules/multiplayer-game.css">
 </head>
 
 <body>
@@ -115,7 +117,7 @@
                     <div class="mode-icon">⚔️</div>
                     <h3>1v1 Battle</h3>
                     <p>Challenge another player in real time.</p>
-                    <span class="mode-status">COMING SOON</span>
+                    <span class="mode-status">PLAY NOW →</span>
                 </button>
 
             </section>
@@ -439,6 +441,258 @@
 
             </section>
 
+            <!-- MULTIPLAYER LOBBY -->
+            <section class="multiplayer-lobby" id="multiplayerLobby" hidden>
+
+                <div class="multiplayer-heading">
+                    <span class="section-label">REAL-TIME MULTIPLAYER</span>
+                    <h2>⚔️ Challenge a Player</h2>
+                    <p>Create a private room or join a friend's room.</p>
+                </div>
+
+                <div class="multiplayer-player">
+                    <label for="multiplayerPlayerName">YOUR PLAYER NAME</label>
+                    <input
+                        type="text"
+                        id="multiplayerPlayerName"
+                        maxlength="20"
+                        placeholder="Enter your name"
+                        autocomplete="nickname"
+                    >
+                </div>
+
+                <div class="timer-mode-selector">
+                    <label for="multiplayerTimerMode">BATTLE TIMER MODE</label>
+                    <select id="multiplayerTimerMode">
+                        <option value="turn" selected>45 Seconds Per Turn</option>
+                        <option value="overall">Overall Match Timer</option>
+                    </select>
+                    <p>Choose how the battle timer works.</p>
+                </div>
+
+                <div class="quick-match-section">
+                    <div class="multiplayer-action-card">
+                        <span class="multiplayer-icon">⚡</span>
+                        <h3>Quick Match</h3>
+                        <p>Find an online opponent automatically and start battling.</p>
+
+                        <button type="button" id="quickMatchButton">
+                            FIND OPPONENT →
+                        </button>
+
+                        <button type="button" id="cancelQuickMatchButton" hidden>
+                            CANCEL SEARCH
+                        </button>
+
+                        <div
+                            class="quick-match-status"
+                            id="quickMatchStatus"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        >
+                            <span class="matchmaking-spinner"></span>
+                            <span id="quickMatchStatusText">Searching for an opponent...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="multiplayer-actions">
+
+                    <div class="multiplayer-action-card">
+                        <span class="multiplayer-icon">🏠</span>
+                        <h3>Create Private Room</h3>
+                        <p>Invite a friend using a unique room code.</p>
+
+                        <div class="battle-length-selector">
+                            <label for="battleDigitCount">BATTLE LENGTH</label>
+                            <select id="battleDigitCount">
+                                <option value="4" selected>4 Digits</option>
+                                <option value="5">5 Digits</option>
+                                <option value="6">6 Digits</option>
+                                <option value="7">7 Digits</option>
+                                <option value="8">8 Digits</option>
+                                <option value="9">9 Digits</option>
+                            </select>
+                        </div>
+
+                        <button type="button" id="createRoomButton">
+                            CREATE ROOM →
+                        </button>
+                    </div>
+
+                    <div class="multiplayer-divider">OR</div>
+
+                    <div class="multiplayer-action-card">
+                        <span class="multiplayer-icon">🔑</span>
+                        <h3>Join Private Room</h3>
+                        <p>Enter the six-character code shared by your friend.</p>
+                        <input
+                            type="text"
+                            id="roomCodeInput"
+                            maxlength="6"
+                            placeholder="ABC123"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="joinRoomButton">
+                            JOIN ROOM →
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="multiplayer-message" id="multiplayerMessage" role="status"></div>
+
+                <div class="multiplayer-waiting" id="multiplayerWaiting" hidden>
+                    <span class="section-label">ROOM CREATED</span>
+                    <h3>Waiting for your opponent...</h3>
+                    <p>Share this room code with your friend:</p>
+                    <div class="room-code-display">
+                        <strong id="createdRoomCode"></strong>
+                        <button type="button" id="copyRoomCodeButton">COPY</button>
+                    </div>
+                    <div id="roomPlayers"></div>
+                    <button type="button" id="leaveRoomButton">
+                        LEAVE ROOM
+                    </button>
+                </div>
+
+                <!-- MULTIPLAYER GAMEPLAY -->
+                <section class="multiplayer-game" id="multiplayerGame" hidden>
+
+                    <div class="multiplayer-game-header">
+                        <span class="section-label">LIVE 1V1 BATTLE</span>
+                        <h2>⚔️ Number Battle</h2>
+                        <p>Both players are guessing the same secret number!</p>
+                    </div>
+
+                    <div class="multiplayer-timer-panel" id="multiplayerTimerPanel">
+                        <span id="multiplayerTimerLabel">TIME REMAINING</span>
+                        <strong id="multiplayerTimer">00:45</strong>
+                    </div>
+
+                    <div class="multiplayer-scoreboard">
+
+                        <div class="multiplayer-player-card is-you">
+                            <h3 id="multiplayerYourName">You</h3>
+                            <p>YOUR PROGRESS</p>
+                            <strong id="multiplayerYourProgress">0 / 10 attempts</strong>
+                            <div class="multiplayer-progress">
+                                <div class="multiplayer-progress-fill" id="multiplayerYourProgressBar"></div>
+                            </div>
+                            <div class="multiplayer-player-score">
+                                SCORE: <strong id="multiplayerYourScore">0</strong>
+                            </div>
+                        </div>
+
+                        <div class="multiplayer-vs">VS</div>
+
+                        <div class="multiplayer-player-card is-opponent">
+                            <h3 id="multiplayerOpponentName">Opponent</h3>
+                            <p>OPPONENT PROGRESS</p>
+                            <strong id="multiplayerOpponentProgress">0 / 10 attempts</strong>
+                            <div class="multiplayer-progress">
+                                <div class="multiplayer-progress-fill" id="multiplayerOpponentProgressBar"></div>
+                            </div>
+                            <div class="multiplayer-player-score">
+                                SCORE: <strong id="multiplayerOpponentScore">0</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="multiplayer-challenge">
+
+                        <h3>🎯 Find the Secret Number</h3>
+                        <p id="multiplayerDigitInstruction">
+                            Enter the selected number of unique digits. No leading zero.
+                        </p>
+
+                        <div
+                            id="multiplayerDigitInputs"
+                            class="multiplayer-digit-inputs"
+                            aria-label="Enter your guess"
+                        ></div>
+
+                        <button
+                            type="button"
+                            id="multiplayerSubmitGuess"
+                            class="multiplayer-submit"
+                        >
+                            SUBMIT GUESS →
+                        </button>
+
+                        <button
+                            type="button"
+                            id="multiplayerLeaveButton"
+                            class="multiplayer-leave-button"
+                        >
+                            LEAVE GAME
+                        </button>
+
+                        <p
+                            class="multiplayer-game-message"
+                            id="multiplayerGameMessage"
+                            role="status"
+                        >
+                            Make your first guess!
+                        </p>
+
+                    </div>
+
+                    <div class="multiplayer-game-stats">
+
+                        <div class="multiplayer-stat">
+                            <strong id="multiplayerAttempts">0</strong>
+                            <span>ATTEMPTS USED</span>
+                        </div>
+
+                        <div class="multiplayer-stat">
+                            <strong id="multiplayerRemaining">10</strong>
+                            <span>ATTEMPTS LEFT</span>
+                        </div>
+
+                    </div>
+
+                    <div class="multiplayer-history">
+
+                        <h3>📜 Your Guess History</h3>
+
+                        <div
+                            class="multiplayer-history-list"
+                            id="multiplayerGuessHistory"
+                        >
+                            <div class="multiplayer-history-empty">
+                                Your guesses will appear here.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="multiplayer-result" id="multiplayerResult" hidden>
+                        <h3 id="multiplayerResultTitle">Game Over</h3>
+                        <p id="multiplayerResultMessage"></p>
+
+                        <div
+                            id="multiplayerFinalScores"
+                            class="multiplayer-final-scores"
+                        ></div>
+
+                        <button
+                            type="button"
+                            id="multiplayerBackButton"
+                            class="multiplayer-back-button"
+                        >
+                            BACK TO LOBBY
+                        </button>
+                    </div>
+
+                </section>
+                <!-- END MULTIPLAYER GAMEPLAY -->
+
+            </section>
+            <!-- END MULTIPLAYER LOBBY -->
+
 
             <!-- MATCH HISTORY PAGE -->
             <section class="match-history-section" id="matchHistorySection">
@@ -479,6 +733,13 @@
 
     </div>
 
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- Multiplayer Modules -->
+    <script src="js/modules/multiplayer-socket.js"></script>
+    <script src="js/modules/multiplayer-lobby.js"></script>
+    <script src="js/modules/multiplayer-game.js"></script>
    <!-- Audio Modules -->
     <script src="js/modules/music.js"></script>
     <script src="js/modules/sound.js"></script>

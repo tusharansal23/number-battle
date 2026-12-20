@@ -1,0 +1,293 @@
+/* =====================================
+   MULTIPLAYER LOBBY
+===================================== */
+
+.multiplayer-lobby {
+    width: 100%;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 35px;
+    border: 1px solid rgba(19, 201, 177, 0.2);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #101b2b, #080e19);
+    box-shadow: 0 0 35px rgba(19, 201, 177, 0.08);
+}
+
+.multiplayer-lobby[hidden],
+.multiplayer-waiting[hidden] {
+    display: none !important;
+}
+
+.multiplayer-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.multiplayer-heading h2 {
+    margin: 12px 0;
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.multiplayer-heading p,
+.multiplayer-action-card p,
+.multiplayer-waiting p {
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.multiplayer-player {
+    max-width: 450px;
+    margin: 0 auto 30px;
+}
+
+.multiplayer-player label {
+    display: block;
+    margin-bottom: 10px;
+    color: #13c9b1;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.multiplayer-player input,
+.multiplayer-action-card input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 10px;
+    outline: none;
+    background: #080e19;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.multiplayer-player input:focus,
+.multiplayer-action-card input:focus {
+    border-color: #13c9b1;
+    box-shadow: 0 0 15px rgba(19, 201, 177, 0.15);
+}
+
+.multiplayer-actions {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.multiplayer-action-card {
+    padding: 28px;
+    text-align: center;
+    border: 1px solid rgba(19, 201, 177, 0.15);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: 0.3s ease;
+}
+
+.multiplayer-action-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(19, 201, 177, 0.5);
+    box-shadow: 0 10px 30px rgba(19, 201, 177, 0.08);
+}
+
+.multiplayer-icon {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 35px;
+}
+
+.multiplayer-action-card h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.multiplayer-action-card p {
+    min-height: 48px;
+    font-size: 13px;
+}
+
+.multiplayer-action-card button,
+.room-code-display button,
+#leaveRoomButton {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    border: 1px solid #13c9b1;
+    border-radius: 9px;
+    background: rgba(19, 201, 177, 0.12);
+    color: #13c9b1;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.multiplayer-action-card button:hover,
+.room-code-display button:hover,
+#leaveRoomButton:hover {
+    background: #13c9b1;
+    color: #080e19;
+    box-shadow: 0 0 20px rgba(19, 201, 177, 0.25);
+}
+
+.multiplayer-divider {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.multiplayer-message {
+    min-height: 24px;
+    margin-top: 20px;
+    text-align: center;
+    color: #13c9b1;
+    font-size: 14px;
+}
+
+.multiplayer-waiting {
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid rgba(19, 201, 177, 0.3);
+    border-radius: 16px;
+    background: rgba(19, 201, 177, 0.04);
+}
+
+.multiplayer-waiting h3 {
+    margin: 12px 0;
+    color: #ffffff;
+}
+
+.room-code-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.room-code-display strong {
+    color: #13c9b1;
+    font-size: 30px;
+    letter-spacing: 6px;
+}
+
+.room-code-display button {
+    width: auto;
+    margin: 0;
+    padding: 10px 16px;
+}
+
+@media (max-width: 650px) {
+    .multiplayer-lobby {
+        padding: 22px 16px;
+    }
+
+    .multiplayer-actions {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .multiplayer-divider {
+        text-align: center;
+    }
+
+    .multiplayer-heading h2 {
+        font-size: 24px;
+    }
+
+    .room-code-display {
+        flex-wrap: wrap;
+    }
+}
+/* =====================================
+   QUICK MATCH
+===================================== */
+
+.quick-match-section {
+    max-width: 520px;
+    margin: 0 auto 30px;
+}
+
+.quick-match-section .multiplayer-action-card {
+    border-color: rgba(19, 201, 177, 0.4);
+    background: linear-gradient(
+        145deg,
+        rgba(19, 201, 177, 0.10),
+        rgba(255, 255, 255, 0.025)
+    );
+    box-shadow: 0 0 25px rgba(19, 201, 177, 0.06);
+}
+
+#quickMatchButton {
+    background: #13c9b1;
+    color: #080e19;
+    box-shadow: 0 0 18px rgba(19, 201, 177, 0.18);
+}
+
+#quickMatchButton:hover {
+    background: #ffffff;
+    color: #080e19;
+}
+
+#cancelQuickMatchButton {
+    border-color: rgba(248, 113, 113, 0.6);
+    background: rgba(248, 113, 113, 0.08);
+    color: #f87171;
+}
+
+#cancelQuickMatchButton:hover {
+    background: #f87171;
+    color: #080e19;
+}
+
+#cancelQuickMatchButton[hidden] {
+    display: none !important;
+}
+
+/* =====================================
+   QUICK MATCH SEARCH STATUS
+===================================== */
+
+.quick-match-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid rgba(19, 201, 177, 0.25);
+    border-radius: 12px;
+    background: rgba(19, 201, 177, 0.06);
+    color: #13c9b1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.quick-match-status[hidden] {
+    display: none !important;
+}
+
+.matchmaking-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(19, 201, 177, 0.2);
+    border-top-color: #13c9b1;
+    border-radius: 50%;
+    animation: matchmakingSpin 0.8s linear infinite;
+}
+
+@keyframes matchmakingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.multiplayer-actions[hidden] {
+    display: none !important;
+}
+
+/* Ensure hidden multiplayer controls stay hidden */
+.multiplayer-actions[hidden] {
+    display: none !important;
+}

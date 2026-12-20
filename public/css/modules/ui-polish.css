@@ -341,3 +341,8 @@ body.light-theme .history-header h2 {
         touch-action: pan-x;
     }
 }
+
+/* Respect hidden attribute on difficulty selector */
+.difficulty-selector[hidden] {
+    display: none !important;
+}

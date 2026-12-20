@@ -10,6 +10,8 @@
     // Existing sections
     const gamePanel = main.querySelector(".game-panel");
     const difficultySelector = main.querySelector(".difficulty-selector");
+    const gameModes = main.querySelector(".game-modes");
+    const multiplayerLobby = main.querySelector("#multiplayerLobby");
 
     const statsPanel = document.querySelector(".stats-panel");
     const dailySection = main.querySelector(".daily-challenge-section");
@@ -21,6 +23,8 @@
     if (
         !gamePanel ||
         !difficultySelector ||
+        !gameModes ||
+        !multiplayerLobby ||
         !statsPanel ||
         !dailySection ||
         !achievementsSection ||
@@ -103,16 +107,36 @@
         </div>
     `;
 
+
+    // Selected game mode
+    let selectedGameMode = "solo";
+
+    gameModes.addEventListener("click", event => {
+        const selectedButton = event.target.closest(".mode-card");
+
+        if (!selectedButton) return;
+
+        selectedGameMode = selectedButton.id === "battleMode"
+            ? "battle"
+            : "solo";
+
+        gameModes.querySelectorAll(".mode-card").forEach(button => {
+            button.classList.toggle("active", button === selectedButton);
+        });
+
+        difficultySelector.hidden = selectedGameMode !== "solo";
+    });
+
     const startButton = document.createElement("button");
     startButton.id = "startGameButton";
     startButton.className = "start-game-button";
     startButton.textContent = "START GAME →";
 
-    homeContent.append(difficultySelector, startButton);
+    homeContent.append(gameModes, difficultySelector, startButton);
     pages.home.append(homeContent);
 
     // Move existing sections into their pages
-    pages.play.append(gamePanel);
+    pages.play.append(gamePanel, multiplayerLobby);
     pages.stats.append(statsPanel);
     pages.history.append(historySection);
     pages.daily.append(dailySection);
@@ -150,7 +174,26 @@
 
     // Start game button
     startButton.addEventListener("click", () => {
-        startGame();
+
+        if (selectedGameMode === "solo") {
+            gamePanel.hidden = false;
+            multiplayerLobby.hidden = true;
+
+            startGame();
+
+        } else {
+            gamePanel.hidden = true;
+            multiplayerLobby.hidden = false;
+
+            const message = document.getElementById("multiplayerMessage");
+
+            if (message) {
+                message.textContent = "Connecting to multiplayer server...";
+            }
+
+            window.multiplayerSocket.connect();
+        }
+
         showPage("play");
     });
 
