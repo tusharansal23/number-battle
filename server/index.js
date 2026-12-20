@@ -27,11 +27,17 @@ server.listen(PORT, () => {
   console.log(`Number Battle server running at http://localhost:${PORT}`);
 });
 
-// Socket.IO connection
+// Socket.IO connection and online player count
 io.on("connection", (socket) => {
   console.log("Player connected:", socket.id);
 
+  // Broadcast current online player count
+  io.emit("onlinePlayersCount", io.of("/").sockets.size);
+
   socket.on("disconnect", () => {
     console.log("Player disconnected:", socket.id);
+
+    // Broadcast updated online player count
+    io.emit("onlinePlayersCount", io.of("/").sockets.size);
   });
 });

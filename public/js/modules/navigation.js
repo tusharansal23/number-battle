@@ -104,6 +104,12 @@
             <span class="section-tag">WELCOME TO NUMBER BATTLE</span>
             <h1>🎮 Ready for Battle?</h1>
             <p>Select your difficulty and test your number-cracking skills.</p>
+
+            <div class="online-players">
+                <span class="online-indicator"></span>
+                <span id="onlinePlayersCount">0</span>
+                <span>PLAYERS ONLINE</span>
+            </div>
         </div>
     `;
 

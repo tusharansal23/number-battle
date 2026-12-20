@@ -18,6 +18,14 @@
                 console.log("Connected to multiplayer server:", socket.id);
             });
 
+            socket.on("onlinePlayersCount", (count) => {
+                const counter = document.getElementById("onlinePlayersCount");
+
+                if (counter) {
+                    counter.textContent = count;
+                }
+            });
+
             socket.on("disconnect", (reason) => {
                 console.log("Disconnected from multiplayer server:", reason);
             });
@@ -46,5 +54,8 @@
         getSocket,
         disconnect
     };
+
+    // Connect automatically when the homepage loads
+    connect();
 
 })();
