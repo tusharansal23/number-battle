@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
+const cors = require("cors");
 const path = require("path");
 
 const { registerMultiplayer } = require("./multiplayer");
@@ -12,7 +13,19 @@ const gameRecordRoutes = require("./game-records/game-records.routes");
 const app = express();
 const server = http.createServer(app);
 
-const io = new Server(server);
+// Allow requests from external game-hosting platforms.
+app.use(cors({
+    origin: true,
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+const io = new Server(server, {
+    cors: {
+        origin: true,
+        methods: ["GET", "POST"]
+    }
+});
 
 registerMultiplayer(io);
 
