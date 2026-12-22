@@ -1,4 +1,7 @@
 function endGame(result) {
+    // Prevent the same game from being recorded more than once.
+    if (gameOver) return;
+
     gameOver = true;
 
     playSound(result === "win" ? "win" : "loss");

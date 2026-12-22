@@ -11,37 +11,40 @@ const usernameInput = document.getElementById("usernameInput");
 const avatarOptions = document.getElementById("avatarOptions");
 
 const saveProfileButton = document.getElementById("saveProfile");
-const cancelProfileButton = document.getElementById("cancelProfile");
 const closeProfileButton = document.getElementById("closeProfile");
 
 const profileMessage = document.getElementById("profileMessage");
+const guestAuthPanel = document.getElementById("guestAuthPanel");
+const authenticatedProfile = document.getElementById("authenticatedProfile");
+const accountEmail = document.getElementById("accountEmail");
+const profileEditorTitle = document.getElementById("profileEditorTitle");
 
 let selectedAvatar = "👤";
 
-// Load saved profile
+// Load saved profile information
 function getPlayerProfile() {
     try {
-        const savedProfile = localStorage.getItem("numberBattleProfile");
+        const savedProfile = JSON.parse(
+            localStorage.getItem("numberBattleProfile") || "{}"
+        );
 
-        if (savedProfile) {
-            const profile = JSON.parse(savedProfile);
+        const user = getCurrentUser();
 
-            return {
-                username: profile.username || "Guest Player",
-                avatar: profile.avatar || "👤"
-            };
-        }
+        return {
+            username: user ? user.username : (savedProfile.username || "Guest Player"),
+            avatar: savedProfile.avatar || "👤"
+        };
     } catch (error) {
         console.error("Could not load profile:", error);
-    }
 
-    return {
-        username: "Guest Player",
-        avatar: "👤"
-    };
+        return {
+            username: getCurrentUser()?.username || "Guest Player",
+            avatar: "👤"
+        };
+    }
 }
 
-// Display profile
+// Display player profile
 function renderPlayerProfile() {
     const profile = getPlayerProfile();
 
@@ -60,24 +63,37 @@ function renderPlayerProfile() {
 
 // Open profile editor
 function openProfileEditor() {
+    const user = getCurrentUser();
     const profile = getPlayerProfile();
-
-    usernameInput.value = profile.username;
-    selectedAvatar = profile.avatar;
-
-    profileMessage.textContent = "";
 
     renderPlayerProfile();
 
-    profileEditor.hidden = false;
+    if (user) {
+        guestAuthPanel.hidden = true;
+        authenticatedProfile.hidden = false;
 
-    usernameInput.focus();
+        profileEditorTitle.textContent = "Your Profile";
+        usernameInput.value = user.username;
+        accountEmail.textContent = user.email;
+
+        profileMessage.textContent = "";
+    } else {
+        guestAuthPanel.hidden = false;
+        authenticatedProfile.hidden = true;
+
+        profileEditorTitle.textContent = "Login or Register";
+    }
+
+    profileEditor.hidden = false;
 }
 
 // Close profile editor
 function closeProfileEditor() {
     profileEditor.hidden = true;
-    profileMessage.textContent = "";
+
+    if (profileMessage) {
+        profileMessage.textContent = "";
+    }
 }
 
 // Select avatar
@@ -89,64 +105,19 @@ avatarOptions.addEventListener("click", event => {
     selectedAvatar = option.dataset.avatar;
 
     document.querySelectorAll(".avatar-option").forEach(button => {
-        button.classList.remove("selected");
+        button.classList.toggle(
+            "selected",
+            button === option
+        );
     });
-
-    option.classList.add("selected");
 });
 
-// Save profile
+// Save authenticated user's avatar
 function savePlayerProfile() {
-    const username = usernameInput.value.trim();
-    const previousProfile = getPlayerProfile();
+    if (!isLoggedIn()) return;
 
-    if (username.length < 3) {
-        profileMessage.textContent =
-            "Username must contain at least 3 characters.";
-        return;
-    }
-
-    if (username.length > 16) {
-        profileMessage.textContent =
-            "Username cannot exceed 16 characters.";
-        return;
-    }
-
-    // Check whether another leaderboard player uses this username
-    const leaderboard = JSON.parse(
-        localStorage.getItem("numberBattleLeaderboard") || "[]"
-    );
-
-    const usernameExists = leaderboard.some(
-        entry =>
-            entry.username.toLowerCase() === username.toLowerCase() &&
-            entry.username !== previousProfile.username
-    );
-
-    if (usernameExists) {
-        profileMessage.textContent =
-            "This username is already used on the leaderboard.";
-        return;
-    }
-
-    // Update the existing leaderboard entry
-    const existingPlayer = leaderboard.find(
-        entry => entry.username === previousProfile.username
-    );
-
-    if (existingPlayer) {
-        existingPlayer.username = username;
-        existingPlayer.avatar = selectedAvatar;
-
-        localStorage.setItem(
-            "numberBattleLeaderboard",
-            JSON.stringify(leaderboard)
-        );
-    }
-
-    // Save the new profile
     const profile = {
-        username: username,
+        username: getCurrentUser().username,
         avatar: selectedAvatar
     };
 
@@ -156,30 +127,32 @@ function savePlayerProfile() {
     );
 
     renderPlayerProfile();
+
+    profileMessage.textContent = "Avatar updated successfully!";
+
     renderLeaderboard();
-    closeProfileEditor();
+}
+
+// Refresh profile after login or logout
+function refreshPlayerProfile() {
+    renderPlayerProfile();
+
+    if (!profileEditor.hidden) {
+        openProfileEditor();
+    }
 }
 
 // Event listeners
 profileButton.addEventListener("click", openProfileEditor);
-
 saveProfileButton.addEventListener("click", savePlayerProfile);
-
-cancelProfileButton.addEventListener("click", closeProfileEditor);
-
 closeProfileButton.addEventListener("click", closeProfileEditor);
 
-// Save profile using Enter key
-usernameInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        savePlayerProfile();
-    }
-
-    if (event.key === "Escape") {
+// Close editor with Escape
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !profileEditor.hidden) {
         closeProfileEditor();
     }
 });
 
-// Initial profile setup
+// Initial setup
 renderPlayerProfile();
-

@@ -1,7 +1,14 @@
 // Buttons
 submitButton.addEventListener("click", submitGuess);
 
-resetButton.addEventListener("click", startGame);
+resetButton.addEventListener("click", () => {
+    // An active game is abandoned when NEW GAME is clicked.
+    if (gameOver === false) {
+        endGame("loss");
+    }
+
+    startGame();
+});
 
 difficultySelect.addEventListener("change", startGame);
 

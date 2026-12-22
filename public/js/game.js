@@ -71,6 +71,11 @@ statsPanel.className = "stats-panel";
 statsPanel.innerHTML = `
     <h2>📊 PLAYER STATISTICS</h2>
 
+    <p class="guest-record-message" id="statsGuestMessage">
+        Login or register to save your game records and view your statistics.
+        <button type="button" onclick="openProfileEditor()">Login / Register</button>
+    </p>
+
     <div class="stats-grid">
         <div class="stat-box">
             <strong id="gamesPlayed">0</strong>

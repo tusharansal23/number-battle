@@ -43,52 +43,87 @@
             </button>
         </header>
 
-        <!-- Player Profile Editor -->
+        <!-- Player Profile and Authentication -->
         <section class="profile-editor" id="profileEditor" hidden>
 
             <div class="profile-editor-heading">
                 <div>
                     <span class="section-label">YOUR IDENTITY</span>
-                    <h2>Customize Your Profile</h2>
+                    <h2 id="profileEditorTitle">Your Account</h2>
                 </div>
                 <button type="button" id="closeProfile" class="close-profile">✕</button>
             </div>
 
-            <label for="usernameInput">PLAYER NAME</label>
+            <!-- Guest Authentication -->
+            <div id="guestAuthPanel">
 
-            <input
-                type="text"
-                id="usernameInput"
-                maxlength="16"
-                placeholder="Enter your username"
-                autocomplete="off"
-            >
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" data-auth-tab="login">LOGIN</button>
+                    <button type="button" class="auth-tab" data-auth-tab="register">REGISTER</button>
+                </div>
 
-            <p class="profile-label">CHOOSE YOUR AVATAR</p>
+                <form id="authForm">
 
-            <div class="avatar-options" id="avatarOptions">
+                    <div id="registerUsernameGroup" hidden>
+                        <label for="authUsername">PLAYER NAME</label>
+                        <input type="text" id="authUsername" maxlength="30"
+                            placeholder="Choose a username" autocomplete="username">
+                    </div>
 
-                <button type="button" class="avatar-option selected" data-avatar="👤">👤</button>
-                <button type="button" class="avatar-option" data-avatar="🦊">🦊</button>
-                <button type="button" class="avatar-option" data-avatar="🐼">🐼</button>
-                <button type="button" class="avatar-option" data-avatar="🐯">🐯</button>
-                <button type="button" class="avatar-option" data-avatar="🦁">🦁</button>
-                <button type="button" class="avatar-option" data-avatar="🐸">🐸</button>
-                <button type="button" class="avatar-option" data-avatar="🤖">🤖</button>
-                <button type="button" class="avatar-option" data-avatar="👾">👾</button>
+                    <label for="authEmail">EMAIL ADDRESS</label>
+                    <input type="email" id="authEmail"
+                        placeholder="Enter your email" autocomplete="email" required>
+
+                    <label for="authPassword">PASSWORD</label>
+                    <input type="password" id="authPassword"
+                        placeholder="Enter your password" autocomplete="current-password" required>
+
+                    <p class="profile-message" id="authMessage" aria-live="polite"></p>
+
+                    <button type="submit" class="profile-save" id="authSubmit">
+                        LOGIN →
+                    </button>
+
+                </form>
+
+                <p class="auth-note">
+                    Guest players can play freely, but game records are saved only after login.
+                </p>
 
             </div>
 
-            <p class="profile-message" id="profileMessage"></p>
+            <!-- Authenticated Profile -->
+            <div id="authenticatedProfile" hidden>
 
-            <div class="profile-actions">
-                <button type="button" id="cancelProfile" class="profile-cancel">
-                    CANCEL
-                </button>
+                <p class="auth-account-email" id="accountEmail"></p>
 
-                <button type="button" id="saveProfile" class="profile-save">
-                    SAVE PROFILE →
-                </button>
+                <label for="usernameInput">PLAYER NAME</label>
+                <input type="text" id="usernameInput" maxlength="30" readonly>
+
+                <p class="profile-label">CHOOSE YOUR AVATAR</p>
+
+                <div class="avatar-options" id="avatarOptions">
+                    <button type="button" class="avatar-option selected" data-avatar="👤">👤</button>
+                    <button type="button" class="avatar-option" data-avatar="🦊">🦊</button>
+                    <button type="button" class="avatar-option" data-avatar="🐼">🐼</button>
+                    <button type="button" class="avatar-option" data-avatar="🐯">🐯</button>
+                    <button type="button" class="avatar-option" data-avatar="🦁">🦁</button>
+                    <button type="button" class="avatar-option" data-avatar="🐸">🐸</button>
+                    <button type="button" class="avatar-option" data-avatar="🤖">🤖</button>
+                    <button type="button" class="avatar-option" data-avatar="👾">👾</button>
+                </div>
+
+                <p class="profile-message" id="profileMessage"></p>
+
+                <div class="profile-actions">
+                    <button type="button" id="logoutButton" class="profile-cancel">
+                        LOG OUT
+                    </button>
+                    <button type="button" id="saveProfile" class="profile-save">
+                        SAVE AVATAR →
+                    </button>
+                </div>
+
             </div>
 
         </section>
@@ -252,7 +287,12 @@
                     <span class="leaderboard-badge">TOP 10</span>
                 </div>
 
-                <div class="leaderboard-table-wrapper">
+                <p class="guest-record-message" id="leaderboardGuestMessage">
+                    Login or register to view the global leaderboard.
+                    <button type="button" onclick="openProfileEditor()">Login / Register</button>
+                </p>
+
+                <div class="leaderboard-table-wrapper" id="leaderboardContent">
                     <table class="leaderboard-table">
                         <thead>
                             <tr>
@@ -260,6 +300,7 @@
                                 <th>Player</th>
                                 <th>Games</th>
                                 <th>Wins</th>
+                                <th>Losses</th>
                                 <th>Win Rate</th>
                                 <th>Points</th>
                             </tr>
@@ -267,7 +308,7 @@
 
                         <tbody id="leaderboardBody">
                             <tr>
-                                <td colspan="6" class="leaderboard-empty">
+                                <td colspan="7" class="leaderboard-empty">
                                     No rankings yet. Play your first game!
                                 </td>
                             </tr>
@@ -711,17 +752,24 @@
                     </button>
                 </div>
 
-                <div class="history-filters">
-                    <button class="history-filter active" data-filter="all">All Matches</button>
-                    <button class="history-filter" data-filter="win">Wins</button>
-                    <button class="history-filter" data-filter="loss">Losses</button>
-                </div>
+                <p class="guest-record-message" id="historyGuestMessage">
+                    Login or register to save and view your match history.
+                    <button type="button" onclick="openProfileEditor()">Login / Register</button>
+                </p>
 
-                <div id="matchHistoryList" class="match-history-list">
+                <div class="history-content" id="historyContent">
+                    <div class="history-filters">
+                        <button class="history-filter active" data-filter="all">All Matches</button>
+                        <button class="history-filter" data-filter="win">Wins</button>
+                        <button class="history-filter" data-filter="loss">Losses</button>
+                    </div>
+
+                    <div id="matchHistoryList" class="match-history-list">
                     <div class="history-empty">
                         <span>🎮</span>
                         <h3>No matches yet</h3>
                         <p>Your completed games will appear here.</p>
+                    </div>
                     </div>
                 </div>
 
@@ -746,11 +794,17 @@
     <script src="js/modules/music.js"></script>
     <script src="js/modules/sound.js"></script>
 
-    <!-- Profile Module -->
+    <!-- API and Authentication Modules -->
+    <script src="js/modules/api.js"></script>
+    <script src="js/modules/auth.js"></script>
+
+    <!-- Profile, Statistics and Authentication UI -->
     <script src="js/modules/profile.js"></script>
+    <script src="js/modules/stats.js"></script>
+    <script src="js/modules/game-records.js"></script>
+    <script src="js/modules/auth-ui.js"></script>
 
     <!-- Main Game Logic -->
-    <script src="js/modules/stats.js"></script>
     <script src="js/modules/number-logic.js"></script>
     <script src="js/modules/timer-scoring.js"></script>
     <script src="js/modules/best-score.js"></script>
